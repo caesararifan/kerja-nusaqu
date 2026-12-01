@@ -1,0 +1,16 @@
+/vendor/
+/aplikasi/vendor/
+/aplikasi/writable/
+/aplikasi/kirim/
+/aplikasi/image/
+/aplikasi/uploads/
+/file/
+/image/
+/uploads/
+.env
+.env.*
+!.env.example
+.htaccess
+error_log
+.DS_Store
+__MACOSX/
