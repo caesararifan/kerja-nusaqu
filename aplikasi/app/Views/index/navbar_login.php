@@ -1,44 +1,167 @@
-<!-- [ auth-signin ] start -->
-<div class="auth-wrapper">
-	<div class="auth-content">
-		<div class="card">
-			<div class="row align-items-center text-center">
-				<div class="col-md-12">
-					<div class="card-body">
-					<?php if(session()->get('error')) : ?>
-					<div class="alert alert-danger" role="alert">
-						<h4 class="alert-heading">Login Gagal!</h4>
-						<p><?=session()->get('error');?>
-						</p>
-					</div>
-					<?php endif; ?>
 
-					<?php if(session()->get('errorpass')) : ?>
-					<div class="alert alert-danger" role="alert">
-						<h4 class="alert-heading">Login Gagal!</h4>
-						<p><?=session()->get('errorpass');?>
-						</p>
-					</div>
-					<?php endif; ?>
-					<img src="<?=base_url()?>/image/<?= $getLogo ?>" width="200">
-						
-					<form class="pt-3" action="<?= base_url('Cpanel/process'); ?>" method="post">
-						<div class="form-group mb-3">
-							<label class="floating-label">Username</label>
-							<input type="text" class="form-control" name="email" required>
-						</div>
-						<div class="form-group mb-4">
-							<label class="floating-label">Password</label>
-							<input type="password" class="form-control" name="password" required>
-						</div>
-						
-						<button class="btn btn-block btn-primary mb-4">Signin</button>
-						
-					</form>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-</div>
-<!-- [ auth-signin ] end -->
+<main class="login-layout">
+
+    <!-- =====================================
+         PANEL BRANDING
+    ====================================== -->
+    <section class="login-showcase">
+
+        <div class="login-showcase__top">
+            <span class="login-showcase__eyebrow">
+                PORTAL KERJA NUSAQU
+            </span>
+        </div>
+
+        <div class="login-showcase__content">
+
+            <div class="login-showcase__accent"></div>
+
+            <h1>
+                Selamat Datang Kembali
+            </h1>
+
+            <p>
+                Selamat datang di Portal Kerja NusaQu.
+                Silakan masuk untuk melanjutkan aktivitas
+                dan mengakses layanan pekerjaan Anda.
+            </p>
+
+        </div>
+
+        <div class="login-showcase__bottom">
+            <span>Kerja NusaQu</span>
+            <span>&copy; <?= date('Y') ?></span>
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         PANEL FORM LOGIN
+    ====================================== -->
+    <section class="login-panel">
+
+        <div class="login-card">
+
+            <!-- JUDUL LOGIN -->
+            <div class="login-card__heading">
+
+                <span class="login-card__welcome">
+                    SELAMAT DATANG
+                </span>
+
+                <h2>Masuk ke Akun</h2>
+
+                <p>
+                    Masukkan username atau NIP dan password
+                    untuk melanjutkan.
+                </p>
+
+            </div>
+
+
+            <!-- PESAN ERROR USERNAME -->
+            <?php if (session()->get('error')) : ?>
+
+                <div class="login-alert" role="alert">
+
+                    <div class="login-alert__title">
+                        Login Gagal!
+                    </div>
+
+                    <p>
+                        <?= session()->get('error'); ?>
+                    </p>
+
+                </div>
+
+            <?php endif; ?>
+
+
+            <!-- PESAN ERROR PASSWORD -->
+            <?php if (session()->get('errorpass')) : ?>
+
+                <div class="login-alert" role="alert">
+
+                    <div class="login-alert__title">
+                        Login Gagal!
+                    </div>
+
+                    <p>
+                        <?= session()->get('errorpass'); ?>
+                    </p>
+
+                </div>
+
+            <?php endif; ?>
+
+
+            <!-- =====================================
+                 FORM LOGIN
+            ====================================== -->
+            <form
+                class="login-form"
+                action="<?= base_url('Cpanel/process'); ?>"
+                method="post"
+            >
+
+                <!-- USERNAME -->
+                <div class="login-field">
+
+                    <label for="login-username">
+                        Username / NIP
+                    </label>
+
+                    <input
+                        type="text"
+                        id="login-username"
+                        name="email"
+                        placeholder="Masukkan username atau NIP"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+                <div class="login-field">
+
+                    <label for="login-password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="login-password"
+                        name="password"
+                        placeholder="Masukkan password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- BUTTON LOGIN -->
+                <button
+                    type="submit"
+                    class="login-submit"
+                >
+                    <span>Masuk ke Akun</span>
+                    <span class="login-submit__arrow">&rarr;</span>
+                </button>
+
+            </form>
+
+
+            <!-- FOOTER CARD -->
+            <div class="login-card__footer">
+                Portal Kerja NusaQu
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
